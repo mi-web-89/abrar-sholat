@@ -56,15 +56,11 @@ func TestValidateBodyRegisterUsesJSONFieldNames(t *testing.T) {
 		t,
 		app,
 		"application/json",
-		`{"username":"user","email":"user@example.com","password":"Aa1!aaaa","address":"addr"}`,
+		`{"username":"user","email":"user@example.com","password":"Aa1!aaaa"}`,
 	)
 
 	require.Equal(t, fiber.StatusUnprocessableEntity, status)
-	require.Equal(
-		t,
-		[]string{"province_id is required", "city_id is required", "district_id is required"},
-		result.Data,
-	)
+	require.Equal(t, []string{"address is required"}, result.Data)
 }
 
 func TestValidateBodyEditProfileUsesFormFieldNames(t *testing.T) {

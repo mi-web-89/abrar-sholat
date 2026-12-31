@@ -195,7 +195,7 @@ Semua FR berprioritas **Must** untuk MVP.
 | TR-02 | Autentikasi memakai JWT starter; anak tidak punya akun |
 | TR-03 | Semua query anak/catatan dibatasi pemilik dari token; data orang lain → 404 |
 | TR-04 | Integrasi equran.id melalui `pkg/clients` dengan timeout dan `context`; cache jadwal di database |
-| TR-05 | Lokasi jadwal disimpan sebagai nama provinsi dan kabkota equran.id pada akun; `province_id`/`city_id`/`district_id` starter tetap ada tetapi tidak dipakai untuk jadwal |
+| TR-05 | Lokasi jadwal disimpan sebagai nama provinsi dan kabkota equran.id pada akun; field wilayah administratif starter (`province_id`/`city_id`/`district_id`) dihapus dan tidak dipakai untuk jadwal |
 | TR-06 | "Hari ini" mengikuti zona waktu lokasi akun |
 | TR-07 | Constraint unik `(anak, tanggal, waktu sholat)` dan `(anak, kode badge)`; perhitungan poin/badge dalam transaksi saat penulisan |
 | TR-08 | Format error mengikuti starter (400/401/403/404/409/422); pakai rate limiter yang ada |

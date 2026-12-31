@@ -14,9 +14,6 @@ type User struct {
 	Email            string         `json:"email" gorm:"unique"`
 	Password         string         `json:"-"`
 	Address          string         `json:"address" gorm:"type:text"`
-	ProvinceID       uint           `json:"province_id"`
-	CityID           uint           `json:"city_id"`
-	DistrictID       uint           `json:"district_id"`
 	PrayerProvince   *string        `json:"prayer_province" gorm:"type:varchar(100)"`
 	PrayerCity       *string        `json:"prayer_city" gorm:"type:varchar(100)"`
 	ProfilePicture   string         `json:"profile_picture"`

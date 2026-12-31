@@ -46,7 +46,7 @@ Copy `.env.example` to `.env` for local development and fill in the values.
 | `JWT_EXPIRE_DURATION` | Yes | JWT lifetime in minutes; must be a positive integer. |
 | `CLOUDINARY_URL` | Yes | Cloudinary connection URL. |
 | `CORS_ALLOWED_ORIGINS` | Yes | Comma-separated list of allowed origins, at least one origin. |
-| `ADMIN_*` | Only for admin generator | Username, email, password, address, province, city, and district values used by `cmd/generate/admin.go`. |
+| `ADMIN_*` | Only for admin generator | Username, email, password, and address values used by `cmd/generate/admin.go`. |
 
 ## How to Use
 
@@ -98,21 +98,21 @@ Authorization: Bearer <token>
 
 | Method | Endpoint | Auth | Rate limit |
 |---|---|---|---|
-| `POST` | `/api/v1/auth/register` | No | 10 requests/minute per IP |
+| `POST` | `/api/v1/auth/register` | No | 100 requests/minute per IP |
 | `POST` | `/api/v1/auth/login` | No | 5 requests/minute per IP |
 | `GET` | `/api/v1/profile` | Yes | 50 requests/minute per IP |
-| `PATCH` | `/api/v1/profile/edit` | Yes | 10 requests/minute per IP |
+| `PATCH` | `/api/v1/profile/edit` | Yes | 100 requests/minute per IP |
 
 Rate limits are applied per IP and endpoint. Exceeding a limit returns HTTP `429`.
 
 ### Register
 
-Request body fields: `username`, `email`, `password`, `address`, `province_id`, `city_id`, and `district_id` are required. The password must be at least 8 characters and contain uppercase, lowercase, numeric, and special characters; it must also be at most 72 bytes.
+Request body fields: `username`, `email`, `password`, and `address` are required. The password must be at least 8 characters and contain uppercase, lowercase, numeric, and special characters; it must also be at most 72 bytes.
 
 ```sh
 curl -X POST "http://localhost:8080/api/v1/auth/register" \
   -H "Content-Type: application/json" \
-  -d '{"username":"cooluser","email":"cooluser@mail.com","password":"$P455w0rdz","address":"Somewhere","province_id":18,"city_id":391,"district_id":3894}'
+  -d '{"username":"cooluser","email":"cooluser@mail.com","password":"$P455w0rdz","address":"Somewhere"}'
 ```
 
 ### Login
@@ -168,6 +168,8 @@ go test ./...
 ```
 
 The test suite uses sqlmock for database tests and may print expected GORM `record not found` logs during negative test cases.
+
+On startup, the database migration creates/updates the schema and drops the legacy `province_id`, `city_id`, and `district_id` columns from `users` if they still exist.
 
 ## Docker
 

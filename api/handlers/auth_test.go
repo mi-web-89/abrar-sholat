@@ -113,10 +113,7 @@ func TestRegisterValidBodyCallsServiceOnce(t *testing.T) {
 		Register(mock.Anything, mock.MatchedBy(func(req *auth.RegisterRequest) bool {
 			return req.Username == "user" &&
 				req.Email == "user@example.com" &&
-				req.Address == "addr" &&
-				req.ProvinceID == 1 &&
-				req.CityID == 2 &&
-				req.DistrictID == 3
+				req.Address == "addr"
 		})).
 		Return(models.User{ID: 7, Username: "user", Email: "user@example.com"}, nil).
 		Once()
@@ -127,7 +124,7 @@ func TestRegisterValidBodyCallsServiceOnce(t *testing.T) {
 	req := httptest.NewRequest(
 		http.MethodPost,
 		"/register",
-		strings.NewReader(`{"username":"user","email":"user@example.com","password":"Aa1!aaaa","address":"addr","province_id":1,"city_id":2,"district_id":3}`),
+		strings.NewReader(`{"username":"user","email":"user@example.com","password":"Aa1!aaaa","address":"addr"}`),
 	)
 	req.Header.Set("Content-Type", "application/json")
 
@@ -173,7 +170,7 @@ func TestRegisterWithoutValidationMiddlewareReturns500(t *testing.T) {
 	req := httptest.NewRequest(
 		http.MethodPost,
 		"/register",
-		strings.NewReader(`{"username":"user","email":"user@example.com","password":"Aa1!aaaa","address":"addr","province_id":1,"city_id":2,"district_id":3}`),
+		strings.NewReader(`{"username":"user","email":"user@example.com","password":"Aa1!aaaa","address":"addr"}`),
 	)
 	req.Header.Set("Content-Type", "application/json")
 

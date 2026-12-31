@@ -30,13 +30,10 @@ func setupMockDB(t *testing.T) (*gorm.DB, sqlmock.Sqlmock) {
 
 func testRegisterReq() *RegisterRequest {
 	return &RegisterRequest{
-		Username:   "testuser",
-		Email:      "test@example.com",
-		Password:   "Password1!",
-		Address:    "123 Test St",
-		ProvinceID: 1,
-		CityID:     2,
-		DistrictID: 3,
+		Username: "testuser",
+		Email:    "test@example.com",
+		Password: "Password1!",
+		Address:  "123 Test St",
 	}
 }
 
@@ -46,7 +43,7 @@ func TestRegister_Success(t *testing.T) {
 	req := testRegisterReq()
 
 	mock.ExpectQuery(regexp.QuoteMeta(`INSERT INTO "users"`)).
-		WithArgs("testuser", "test@example.com", sqlmock.AnyArg(), "123 Test St", int64(1), int64(2), int64(3), nil, nil, "", "", "user", sqlmock.AnyArg(), sqlmock.AnyArg(), sqlmock.AnyArg()).
+		WithArgs("testuser", "test@example.com", sqlmock.AnyArg(), "123 Test St", nil, nil, "", "", "user", sqlmock.AnyArg(), sqlmock.AnyArg(), sqlmock.AnyArg()).
 		WillReturnRows(sqlmock.NewRows([]string{"id"}).AddRow(int64(1)))
 
 	user, err := r.Register(context.Background(), req)
@@ -55,9 +52,8 @@ func TestRegister_Success(t *testing.T) {
 	require.Equal(t, "testuser", user.Username)
 	require.Equal(t, "test@example.com", user.Email)
 	require.Equal(t, "123 Test St", user.Address)
-	require.Equal(t, uint(1), user.ProvinceID)
-	require.Equal(t, uint(2), user.CityID)
-	require.Equal(t, uint(3), user.DistrictID)
+	require.Nil(t, user.PrayerProvince)
+	require.Nil(t, user.PrayerCity)
 	require.Equal(t, models.Enduser, user.Role)
 }
 
@@ -67,7 +63,7 @@ func TestRegister_ErrorOnInsert(t *testing.T) {
 	req := testRegisterReq()
 
 	mock.ExpectQuery(regexp.QuoteMeta(`INSERT INTO "users"`)).
-		WithArgs("testuser", "test@example.com", sqlmock.AnyArg(), "123 Test St", int64(1), int64(2), int64(3), nil, nil, "", "", "user", sqlmock.AnyArg(), sqlmock.AnyArg(), sqlmock.AnyArg()).
+		WithArgs("testuser", "test@example.com", sqlmock.AnyArg(), "123 Test St", nil, nil, "", "", "user", sqlmock.AnyArg(), sqlmock.AnyArg(), sqlmock.AnyArg()).
 		WillReturnError(errors.New("insert error"))
 
 	_, err := r.Register(context.Background(), req)

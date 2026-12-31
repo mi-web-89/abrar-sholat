@@ -38,7 +38,7 @@ func TestRateLimiterUsesDefaultMessageWhenOmittedOrEmpty(t *testing.T) {
 func TestRateLimiterUsesDefaultMaxWhenNonPositive(t *testing.T) {
 	const message = "too many requests, please try again later"
 
-	testRateLimiter(t, RateLimiter(RateLimiterOptions{}), 10, message)
+	testRateLimiter(t, RateLimiter(RateLimiterOptions{}), 100, message)
 }
 
 func TestRateLimiterUsesCustomExpiration(t *testing.T) {

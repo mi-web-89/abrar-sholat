@@ -10,7 +10,7 @@ import (
 )
 
 const (
-	defaultRateLimitMax        = 10
+	defaultRateLimitMax        = 100
 	defaultRateLimitExpiration = time.Minute
 	defaultRateLimitMessage    = "too many requests, please try again later"
 )

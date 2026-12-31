@@ -45,7 +45,7 @@ func TestDefaultRateLimiterSkipsExplicitRoutesAndSeparatesEndpointQuotas(t *test
 		okHandler,
 	)
 
-	for i := 0; i < 10; i++ {
+	for i := 0; i < 100; i++ {
 		require.Equal(t, fiber.StatusOK, testStatus(t, app, http.MethodGet, "/default-a"))
 	}
 	require.Equal(t, fiber.StatusTooManyRequests, testStatus(t, app, http.MethodGet, "/default-a"))
@@ -76,7 +76,7 @@ func TestDefaultRateLimiterCountsFailedRequests(t *testing.T) {
 		return c.SendStatus(fiber.StatusBadRequest)
 	})
 
-	for i := 0; i < 10; i++ {
+	for i := 0; i < 100; i++ {
 		require.Equal(t, fiber.StatusBadRequest, testStatus(t, app, http.MethodPost, "/fail"))
 	}
 	require.Equal(t, fiber.StatusTooManyRequests, testStatus(t, app, http.MethodPost, "/fail"))

@@ -1,13 +1,11 @@
 package main
 
 import (
-	"errors"
 	"github.com/mi-web-89/abrar-sholat/db/drivers"
 	"github.com/mi-web-89/abrar-sholat/db/models"
 	"github.com/mi-web-89/abrar-sholat/pkg/constant"
 	"github.com/mi-web-89/abrar-sholat/pkg/utils"
 	"log"
-	"strconv"
 
 	"golang.org/x/crypto/bcrypt"
 )
@@ -23,14 +21,6 @@ func main() {
 
 	repository := dbConfig.InitDB()
 
-	provinceId, errProv := strconv.Atoi(utils.GetConfig(constant.ADMIN_PROVINCE_ID))
-	cityId, errCity := strconv.Atoi(utils.GetConfig(constant.ADMIN_CITY_ID))
-	districtId, errDis := strconv.Atoi(utils.GetConfig(constant.ADMIN_DISTRICT_ID))
-
-	if err := errors.Join(errProv, errCity, errDis); err != nil {
-		log.Fatalf("failed to read admin address configurations: %v\n", err)
-	}
-
 	password, err := bcrypt.GenerateFromPassword([]byte(utils.GetConfig(constant.ADMIN_PASSWORD)), bcrypt.DefaultCost)
 
 	if err != nil {
@@ -38,14 +28,11 @@ func main() {
 	}
 
 	record := models.User{
-		Username:   utils.GetConfig(constant.ADMIN_USERNAME),
-		Email:      utils.GetConfig(constant.ADMIN_EMAIL),
-		Password:   string(password),
-		Address:    utils.GetConfig(constant.ADMIN_ADDRESS),
-		ProvinceID: uint(provinceId),
-		CityID:     uint(cityId),
-		DistrictID: uint(districtId),
-		Role:       models.Admin,
+		Username: utils.GetConfig(constant.ADMIN_USERNAME),
+		Email:    utils.GetConfig(constant.ADMIN_EMAIL),
+		Password: string(password),
+		Address:  utils.GetConfig(constant.ADMIN_ADDRESS),
+		Role:     models.Admin,
 	}
 
 	if err := repository.Create(&record).Error; err != nil {

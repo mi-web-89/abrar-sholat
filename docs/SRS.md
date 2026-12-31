@@ -97,13 +97,13 @@ Tidak termasuk: notifikasi, berbagi anak antar-akun, fitur admin, reward manual,
 | 429 | Rate limit |
 | 503 | Layanan equran.id tidak tersedia |
 
-Rate limit memakai middleware yang ada: login 5/menit; `GET /profile` 50/menit; endpoint lain default 10/menit per IP + method + path.
+Rate limit memakai middleware yang ada: login 5/menit; `GET /profile` 50/menit; endpoint lain default 100/menit per IP + method + path.
 
 ## 4. Kebutuhan Fungsional & Kontrak API
 
 ### 4.1 Autentikasi & Profil (sudah ada, dipertahankan)
 
-- `POST /api/v1/auth/register` — field tetap seperti starter; user baru role `user`; lokasi jadwal belum diisi (null).
+- `POST /api/v1/auth/register` — field `username`, `email`, `password`, `address`; field wilayah administratif starter (`province_id`, `city_id`, `district_id`) dihapus; user baru role `user`; lokasi jadwal belum diisi (null).
 - `POST /api/v1/auth/login` — mengembalikan token JWT (string) di `data`.
 - `GET /api/v1/profile` — respons user ditambah field `prayer_province` dan `prayer_city` (nullable).
 - `PATCH /api/v1/profile/edit` — tetap multipart seperti starter; tidak mengubah lokasi jadwal.
@@ -370,6 +370,8 @@ Kegagalan di langkah mana pun → rollback.
 | `prayer_province` | varchar(100) null | Nama provinsi equran.id |
 | `prayer_city` | varchar(100) null | Nama kabkota equran.id |
 
+Kolom wilayah administratif starter `province_id`, `city_id`, dan `district_id` dihapus dari tabel `users` melalui migrasi drop kolom eksplisit.
+
 ### 6.2 Tabel `children`
 
 | Kolom | Tipe | Constraint |
@@ -439,7 +441,7 @@ Constraint: UNIQUE `(province, city, date)`.
 | NFR-07 | Maintainability | Modul terpisah mengikuti pola starter (mis. `modules/children`, `modules/schedule`, `modules/prayer`); konstanta enum terpusat |
 | NFR-08 | Pengujian | Unit test aturan poin/badge, jendela 7 hari, validasi waktu mulai, fallback, qada, isolasi kepemilikan, timezone; `go test ./...` lulus |
 | NFR-09 | Konfigurasi | `EQURAN_BASE_URL` opsional (default `https://equran.id/api/v2/shalat`); env lain tetap seperti starter |
-| NFR-10 | Kompatibilitas | Respons endpoint starter yang ada tidak berubah bentuknya; hanya user response mendapat field lokasi tambahan |
+| NFR-10 | Kompatibilitas | Respons endpoint starter dipertahankan, kecuali field `province_id`, `city_id`, `district_id` dihapus; user response mendapat field lokasi tambahan |
 
 ## 8. Matriks Error Utama
 

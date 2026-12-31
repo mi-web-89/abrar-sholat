@@ -53,6 +53,17 @@ func MigrateDB(db *gorm.DB) {
 		log.Fatalf("database migration failed: %v\n", err)
 	}
 
+	// AutoMigrate never drops columns. Remove the legacy starter address-region
+	// columns explicitly so existing databases match the current User model.
+	if err := db.Exec(`
+		ALTER TABLE users
+			DROP COLUMN IF EXISTS province_id,
+			DROP COLUMN IF EXISTS city_id,
+			DROP COLUMN IF EXISTS district_id
+	`).Error; err != nil {
+		log.Fatalf("database migration failed: %v\n", err)
+	}
+
 	log.Println("database migration succeed")
 }
 

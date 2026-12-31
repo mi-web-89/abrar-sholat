@@ -2,11 +2,12 @@ package utils
 
 import (
 	"errors"
-	"github.com/mi-web-89/abrar-sholat/pkg/constant"
 	"reflect"
 	"regexp"
 	"strconv"
 	"strings"
+
+	"github.com/mi-web-89/abrar-sholat/pkg/constant"
 
 	"github.com/go-playground/validator/v10"
 )
@@ -45,11 +46,6 @@ func init() {
 	validate.RegisterValidation("containsSpecialCharacter", func(fl validator.FieldLevel) bool {
 		match, _ := regexp.MatchString(`[!@#$%^&*()]`, fl.Field().String())
 		return match
-	})
-
-	validate.RegisterValidation("validCourier", func(fl validator.FieldLevel) bool {
-		_, ok := constant.COURIERS[fl.Field().String()]
-		return ok
 	})
 
 	validate.RegisterValidation("maxBytes", func(fl validator.FieldLevel) bool {
@@ -104,8 +100,6 @@ func getValidationErrorMessage(err validator.FieldError) string {
 		return "the " + fieldName + " must contains lowercase letter"
 	case "containsSpecialCharacter":
 		return "the " + fieldName + " must contains special character"
-	case "validCourier":
-		return "invalid courier"
 	case "gte":
 		return "the " + fieldName + " must be greater than or equal to 1"
 	default:

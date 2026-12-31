@@ -12,15 +12,11 @@ type passwordValidationRequest struct {
 }
 
 type jsonFieldValidationRequest struct {
-	ProvinceID uint `json:"province_id" validate:"required"`
+	DisplayName string `json:"display_name" validate:"required"`
 }
 
 type formFieldValidationRequest struct {
 	Username string `form:"username" validate:"required"`
-}
-
-type courierValidationRequest struct {
-	Courier string `json:"courier" validate:"validCourier"`
 }
 
 func TestValidateStructPasswordMaxBytes(t *testing.T) {
@@ -36,19 +32,12 @@ func TestValidateStructPasswordMaxBytes(t *testing.T) {
 
 func TestValidateStructUsesJSONFieldNames(t *testing.T) {
 	err := ValidateStruct(jsonFieldValidationRequest{})
-	require.EqualError(t, err, "province_id is required")
+	require.EqualError(t, err, "display_name is required")
 }
 
 func TestValidateStructFallsBackToFormFieldNames(t *testing.T) {
 	err := ValidateStruct(formFieldValidationRequest{})
 	require.EqualError(t, err, "username is required")
-}
-
-func TestValidateStructValidCourier(t *testing.T) {
-	require.NoError(t, ValidateStruct(courierValidationRequest{Courier: "jne"}))
-
-	err := ValidateStruct(courierValidationRequest{Courier: "unknown"})
-	require.EqualError(t, err, "invalid courier")
 }
 
 func TestGetValidationErrMessages(t *testing.T) {

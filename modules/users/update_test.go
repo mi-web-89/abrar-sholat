@@ -99,11 +99,13 @@ func userRows(user models.User) *sqlmock.Rows {
 	return sqlmock.NewRows([]string{
 		"id", "username", "email", "password", "address",
 		"province_id", "city_id", "district_id",
+		"prayer_province", "prayer_city",
 		"profile_picture", "profile_picture_id", "role",
 		"created_at", "updated_at", "deleted_at",
 	}).AddRow(
 		int64(user.ID), user.Username, user.Email, user.Password, user.Address,
 		int64(user.ProvinceID), int64(user.CityID), int64(user.DistrictID),
+		nil, nil,
 		user.ProfilePicture, user.ProfilePictureID, string(user.Role),
 		nil, nil, nil,
 	)

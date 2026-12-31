@@ -2,9 +2,9 @@
 
 | Field | Keterangan |
 |---|---|
-| Versi | 0.1 (Draf untuk review) |
+| Versi | 0.2 (Asumsi & ketergantungan terkonfirmasi) |
 | Tanggal | 31 Desember 2026 |
-| Status | Draf — menjadi baseline untuk SRS setelah disetujui |
+| Status | Disetujui — menjadi baseline untuk SRS |
 | Cakupan | Backend API (MVP) |
 
 ## 1. Ringkasan Produk
@@ -70,13 +70,13 @@ login anak, berbagi anak antar akun, fitur admin, notifikasi/pengingat, reward m
 
 ## 6. Asumsi & Ketergantungan
 
-**Asumsi aktif (mohon dikoreksi bila salah):**
+**Asumsi (terkonfirmasi pada 31 Desember 2026):**
 
 | ID | Asumsi |
 |---|---|
 | A5 | Alasan `tidak sholat` hanya `sakit` dan `safar` |
 | A6 | Tanggal qada diisi manual dan tidak lebih awal dari tanggal sholat |
-| A7 | Status qada hanya keterangan tambahan; tidak mengubah status `tidak sholat` |
+| A7 | Qada hanya keterangan tambahan; status tetap `tidak sholat` (termasuk di ringkasan) |
 | A8 | Poin berlaku per satu waktu sholat |
 | A10 | Badge dihitung dari total poin kumulatif sepanjang waktu |
 | A12 | Ambang/nama badge: 100 "Rajin", 300 "Konsisten", 600 "Istikamah" |
@@ -88,7 +88,11 @@ login anak, berbagi anak antar akun, fitur admin, notifikasi/pengingat, reward m
 
 **Ketergantungan:**
 
-- API equran.id: base URL, path, cara akses, dan daftar ID kota **belum terverifikasi** (endpoint publik yang umum dikenal saat ini merespons 404).
+- API equran.id (publik, sudah diverifikasi):
+  - Jadwal: `GET https://equran.id/api/v2/shalat?provinsi=<nama>&kabkota=<nama>&bulan=<1-12>&tahun=<tahun>`
+  - Daftar provinsi: `GET https://equran.id/api/v2/shalat/provinsi`
+  - Daftar kabupaten/kota: `GET https://equran.id/api/v2/shalat/kabkota?provinsi=<nama>`
+  - Respons jadwal memuat `subuh`, `dzuhur`, `ashar`, `maghrib`, `isya` (ditambah `imsak`, `terbit`, `dhuha`); lokasi memakai nama provinsi dan kabkota, bukan ID angka.
 - Starter kit: autentikasi JWT, PostgreSQL/GORM, middleware validasi, rate limiting.
 
 ## 7. Alur Pengguna Utama
@@ -120,7 +124,7 @@ Semua FR berprioritas **Must** untuk MVP.
 |---|---|
 | FR-AUTH-01 | Orang tua dapat register dan login memakai mekanisme JWT yang ada |
 | FR-AUTH-02 | Semua endpoint selain register/login wajib autentikasi |
-| FR-AUTH-03 | Orang tua dapat menetapkan satu lokasi jadwal sholat per akun dan mengubahnya |
+| FR-AUTH-03 | Orang tua dapat menetapkan satu lokasi jadwal sholat per akun (nama provinsi + kabkota equran.id) dan mengubahnya |
 
 **Profil anak**
 
@@ -191,7 +195,7 @@ Semua FR berprioritas **Must** untuk MVP.
 | TR-02 | Autentikasi memakai JWT starter; anak tidak punya akun |
 | TR-03 | Semua query anak/catatan dibatasi pemilik dari token; data orang lain → 404 |
 | TR-04 | Integrasi equran.id melalui `pkg/clients` dengan timeout dan `context`; cache jadwal di database |
-| TR-05 | Perlu pemetaan ID kota equran.id; cek apakah `city_id` starter cocok atau perlu field/mapping khusus |
+| TR-05 | Lokasi jadwal disimpan sebagai nama provinsi dan kabkota equran.id pada akun; `province_id`/`city_id`/`district_id` starter tetap ada tetapi tidak dipakai untuk jadwal |
 | TR-06 | "Hari ini" mengikuti zona waktu lokasi akun |
 | TR-07 | Constraint unik `(anak, tanggal, waktu sholat)` dan `(anak, kode badge)`; perhitungan poin/badge dalam transaksi saat penulisan |
 | TR-08 | Format error mengikuti starter (400/401/403/404/409/422); pakai rate limiter yang ada |
@@ -201,7 +205,7 @@ Semua FR berprioritas **Must** untuk MVP.
 
 ## 12. Model Data Konseptual & Kapabilitas API
 
-**Entitas utama:** `User` (orang tua; starter + lokasi jadwal), `Child` (milik satu user; soft delete), `PrayerRecord` (anak, tanggal, waktu sholat, status, alasan, status/tanggal qada), `ChildBadge` (anak, kode badge, waktu raih), cache `PrayerSchedule`. **Poin dihitung dari catatan terkini** (tidak disimpan terpisah di MVP).
+**Entitas utama:** `User` (orang tua; starter + lokasi jadwal berupa nama provinsi & kabkota equran.id), `Child` (milik satu user; soft delete), `PrayerRecord` (anak, tanggal, waktu sholat, status, alasan, status/tanggal qada), `ChildBadge` (anak, kode badge, waktu raih), cache `PrayerSchedule`. **Poin dihitung dari catatan terkini** (tidak disimpan terpisah di MVP).
 
 **Kapabilitas API (kontrak rinci di SRS):** autentikasi; profil & lokasi; CRUD anak; jadwal sholat; pencatatan (buat/ubah/hapus/qada); riwayat & ringkasan monitoring. Semua di bawah `/api/v1`.
 
@@ -210,20 +214,24 @@ Semua FR berprioritas **Must** untuk MVP.
 | Risiko | Mitigasi |
 |---|---|
 | Endpoint equran.id tidak tersedia/berubah | Verifikasi dokumentasi sebelum implementasi; cache; fallback pencatatan tanpa validasi waktu |
-| ID kota equran.id tidak cocok dengan data starter | Cek lebih awal; sediakan field/mapping khusus |
+| Perubahan bentuk respons/parameter equran.id | Isolasi pemanggilan di adapter klien; kontrak API diuji; cache dan fallback pencatatan |
 | Data tidak akurat karena input manual | Validasi jendela 7 hari, validasi waktu mulai, hitung ulang transaksional |
 | Kebocoran data anak | Isolasi kepemilikan di setiap query, tanpa log data pribadi |
 | Scope reward melebar | Batasi pada poin + 3 badge; tanpa streak/level |
 | Zona waktu ambigu | Kunci A15 dan uji batas hari |
 
-## 14. Hal yang Masih Terbuka untuk SRS
+## 14. Tindak Lanjut untuk SRS
 
-1. Detail teknis equran.id (base URL, path, autentikasi, daftar ID kota) dari pemilik produk.
-2. Pemetaan ID kota equran.id dengan `city_id`/`province_id`/`district_id` starter.
-3. Konfirmasi akhir asumsi A5, A6, A12, A13, A15, A17, A23, A24.
-4. Kontrak endpoint rinci, format payload, dan kode error.
-5. Kebijakan retensi data yang dihapus lunak.
-6. Angka target metrik setelah baseline rilis.
+Semua pertanyaan produk dan ketergantungan eksternal sudah dikonfirmasi. Sisa pekerjaan sebelum implementasi:
+
+1. Kontrak endpoint rinci, format payload, dan kode error.
+
+**Keputusan yang sudah diambil:**
+
+- Asumsi Bagian 6 terkonfirmasi (31 Desember 2026).
+- Lokasi jadwal disimpan sebagai nama provinsi + kabkota equran.id; field wilayah starter tidak dipakai untuk jadwal.
+- Data yang dihapus lunak disimpan tanpa batas waktu di MVP (tanpa purge otomatis).
+- Angka target metrik ditetapkan setelah baseline pasca-rilis.
 
 ## 15. Definisi Selesai MVP
 

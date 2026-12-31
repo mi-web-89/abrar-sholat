@@ -3,8 +3,8 @@ package auth
 import (
 	"context"
 	"errors"
-	"go-fiber-starter/db/models"
-	"go-fiber-starter/pkg/utils"
+	"github.com/mi-web-89/abrar-sholat/db/models"
+	"github.com/mi-web-89/abrar-sholat/pkg/utils"
 
 	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"

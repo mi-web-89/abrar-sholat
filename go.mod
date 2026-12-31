@@ -1,4 +1,4 @@
-module go-fiber-starter
+module github.com/mi-web-89/abrar-sholat
 
 go 1.27.1
 

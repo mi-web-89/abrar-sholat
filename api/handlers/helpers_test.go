@@ -1,6 +1,6 @@
 package handlers_test
 
-import appjwt "go-fiber-starter/pkg/jwt"
+import appjwt "github.com/mi-web-89/abrar-sholat/pkg/jwt"
 
 func testJWTConfig() appjwt.Config {
 	return appjwt.Config{

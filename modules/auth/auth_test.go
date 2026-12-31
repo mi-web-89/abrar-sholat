@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"go-fiber-starter/pkg/utils"
+	"github.com/mi-web-89/abrar-sholat/pkg/utils"
 
 	"github.com/stretchr/testify/require"
 )

@@ -6,10 +6,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"go-fiber-starter/api/middlewares"
-	"go-fiber-starter/db/models"
-	"go-fiber-starter/pkg/dtos"
-	appjwt "go-fiber-starter/pkg/jwt"
+	"github.com/mi-web-89/abrar-sholat/api/middlewares"
+	"github.com/mi-web-89/abrar-sholat/db/models"
+	"github.com/mi-web-89/abrar-sholat/pkg/dtos"
+	appjwt "github.com/mi-web-89/abrar-sholat/pkg/jwt"
 
 	"github.com/gofiber/fiber/v3"
 	"github.com/stretchr/testify/require"

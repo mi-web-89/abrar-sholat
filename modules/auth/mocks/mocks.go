@@ -6,8 +6,8 @@ package auth
 
 import (
 	"context"
-	"go-fiber-starter/db/models"
-	"go-fiber-starter/modules/auth"
+	"github.com/mi-web-89/abrar-sholat/db/models"
+	"github.com/mi-web-89/abrar-sholat/modules/auth"
 
 	mock "github.com/stretchr/testify/mock"
 )

@@ -8,8 +8,8 @@ import (
 	"regexp"
 	"testing"
 
-	"go-fiber-starter/db/models"
-	"go-fiber-starter/pkg/fileupload"
+	"github.com/mi-web-89/abrar-sholat/db/models"
+	"github.com/mi-web-89/abrar-sholat/pkg/fileupload"
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/cloudinary/cloudinary-go/v2/api/uploader"

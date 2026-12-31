@@ -3,7 +3,7 @@ package middlewares
 import (
 	"time"
 
-	"go-fiber-starter/api/helpers"
+	"github.com/mi-web-89/abrar-sholat/api/helpers"
 
 	"github.com/gofiber/fiber/v3"
 	"github.com/gofiber/fiber/v3/middleware/limiter"

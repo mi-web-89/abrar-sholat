@@ -2,7 +2,7 @@ package drivers
 
 import (
 	"fmt"
-	"go-fiber-starter/db/models"
+	"github.com/mi-web-89/abrar-sholat/db/models"
 	"log"
 
 	"gorm.io/driver/postgres"

@@ -6,8 +6,8 @@ package users
 
 import (
 	"context"
-	"go-fiber-starter/db/models"
-	"go-fiber-starter/modules/users"
+	"github.com/mi-web-89/abrar-sholat/db/models"
+	"github.com/mi-web-89/abrar-sholat/modules/users"
 
 	mock "github.com/stretchr/testify/mock"
 )

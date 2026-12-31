@@ -2,7 +2,7 @@ package users
 
 import (
 	"context"
-	"go-fiber-starter/db/models"
+	"github.com/mi-web-89/abrar-sholat/db/models"
 
 	"gorm.io/gorm"
 )

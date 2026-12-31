@@ -2,7 +2,7 @@ package utils
 
 import (
 	"errors"
-	"go-fiber-starter/pkg/constant"
+	"github.com/mi-web-89/abrar-sholat/pkg/constant"
 	"reflect"
 	"regexp"
 	"strconv"

@@ -3,7 +3,7 @@ package helpers
 import (
 	"net/http"
 
-	"go-fiber-starter/pkg/dtos"
+	"github.com/mi-web-89/abrar-sholat/pkg/dtos"
 
 	"github.com/gofiber/fiber/v3"
 )

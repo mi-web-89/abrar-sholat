@@ -7,7 +7,7 @@ import (
 	"mime/multipart"
 	"testing"
 
-	"go-fiber-starter/pkg/constant"
+	"github.com/mi-web-89/abrar-sholat/pkg/constant"
 
 	"github.com/cloudinary/cloudinary-go/v2/api/uploader"
 	"github.com/stretchr/testify/require"

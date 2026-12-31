@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"testing"
 
-	"go-fiber-starter/db/models"
+	"github.com/mi-web-89/abrar-sholat/db/models"
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/stretchr/testify/require"

@@ -1,11 +1,11 @@
 package api
 
 import (
-	"go-fiber-starter/api/handlers"
-	"go-fiber-starter/api/middlewares"
-	"go-fiber-starter/modules/auth"
-	"go-fiber-starter/modules/users"
-	appjwt "go-fiber-starter/pkg/jwt"
+	"github.com/mi-web-89/abrar-sholat/api/handlers"
+	"github.com/mi-web-89/abrar-sholat/api/middlewares"
+	"github.com/mi-web-89/abrar-sholat/modules/auth"
+	"github.com/mi-web-89/abrar-sholat/modules/users"
+	appjwt "github.com/mi-web-89/abrar-sholat/pkg/jwt"
 
 	zapMiddleware "github.com/gofiber/contrib/v3/zap"
 	"github.com/gofiber/fiber/v3"

@@ -2,10 +2,10 @@ package middlewares_test
 
 import (
 	"encoding/json"
-	"go-fiber-starter/api/middlewares"
-	"go-fiber-starter/modules/auth"
-	"go-fiber-starter/modules/users"
-	"go-fiber-starter/pkg/dtos"
+	"github.com/mi-web-89/abrar-sholat/api/middlewares"
+	"github.com/mi-web-89/abrar-sholat/modules/auth"
+	"github.com/mi-web-89/abrar-sholat/modules/users"
+	"github.com/mi-web-89/abrar-sholat/pkg/dtos"
 	"io"
 	"net/http"
 	"net/http/httptest"

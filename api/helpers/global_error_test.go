@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"go-fiber-starter/api/helpers"
-	"go-fiber-starter/pkg/dtos"
+	"github.com/mi-web-89/abrar-sholat/api/helpers"
+	"github.com/mi-web-89/abrar-sholat/pkg/dtos"
 
 	"github.com/gofiber/fiber/v3"
 	"github.com/stretchr/testify/require"

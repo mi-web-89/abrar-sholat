@@ -2,9 +2,9 @@ package middlewares
 
 import (
 	"errors"
-	"go-fiber-starter/api/helpers"
-	"go-fiber-starter/db/models"
-	appjwt "go-fiber-starter/pkg/jwt"
+	"github.com/mi-web-89/abrar-sholat/api/helpers"
+	"github.com/mi-web-89/abrar-sholat/db/models"
+	appjwt "github.com/mi-web-89/abrar-sholat/pkg/jwt"
 	"net/http"
 
 	jwtware "github.com/gofiber/contrib/v3/jwt"

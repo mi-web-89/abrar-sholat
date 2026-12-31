@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"go-fiber-starter/db/models"
+	"github.com/mi-web-89/abrar-sholat/db/models"
 
 	jwtlib "github.com/golang-jwt/jwt/v5"
 	"github.com/stretchr/testify/require"

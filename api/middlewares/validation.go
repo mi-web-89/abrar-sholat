@@ -1,8 +1,8 @@
 package middlewares
 
 import (
-	"go-fiber-starter/api/helpers"
-	"go-fiber-starter/pkg/utils"
+	"github.com/mi-web-89/abrar-sholat/api/helpers"
+	"github.com/mi-web-89/abrar-sholat/pkg/utils"
 	"net/http"
 
 	"github.com/gofiber/fiber/v3"

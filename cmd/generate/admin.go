@@ -2,10 +2,10 @@ package main
 
 import (
 	"errors"
-	"go-fiber-starter/db/drivers"
-	"go-fiber-starter/db/models"
-	"go-fiber-starter/pkg/constant"
-	"go-fiber-starter/pkg/utils"
+	"github.com/mi-web-89/abrar-sholat/db/drivers"
+	"github.com/mi-web-89/abrar-sholat/db/models"
+	"github.com/mi-web-89/abrar-sholat/pkg/constant"
+	"github.com/mi-web-89/abrar-sholat/pkg/utils"
 	"log"
 	"strconv"
 

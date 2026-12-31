@@ -2,10 +2,10 @@ package handlers
 
 import (
 	"errors"
-	"go-fiber-starter/api/helpers"
-	"go-fiber-starter/api/middlewares"
-	"go-fiber-starter/modules/users"
-	"go-fiber-starter/pkg/fileupload"
+	"github.com/mi-web-89/abrar-sholat/api/helpers"
+	"github.com/mi-web-89/abrar-sholat/api/middlewares"
+	"github.com/mi-web-89/abrar-sholat/modules/users"
+	"github.com/mi-web-89/abrar-sholat/pkg/fileupload"
 	"net/http"
 
 	"github.com/gofiber/fiber/v3"
